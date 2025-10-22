@@ -34,19 +34,17 @@
             lblSubtitle = new Label();
             linkCerrarSesion = new LinkLabel();
             panelAgendar = new Panel();
+            txtNombre = new TextBox();
             lblAgendarTitulo = new Label();
             lblDia = new Label();
             dtpDia = new DateTimePicker();
             lblHora = new Label();
             cmbHora = new ComboBox();
             lblDoctor = new Label();
-            cmbDoctor = new ComboBox();
             lblNombre = new Label();
-            txtNombre = new TextBox();
+            txtApellido = new TextBox();
             lblEmail = new Label();
             txtEmail = new TextBox();
-            lblTelefono = new Label();
-            txtTelefono = new TextBox();
             btnAgendar = new Button();
             ((System.ComponentModel.ISupportInitialize)picLogo).BeginInit();
             panelAgendar.SuspendLayout();
@@ -96,30 +94,42 @@
             linkCerrarSesion.TabIndex = 2;
             linkCerrarSesion.TabStop = true;
             linkCerrarSesion.Text = "Cerrar sesión";
+            linkCerrarSesion.LinkClicked += linkCerrarSesion_LinkClicked;
             // 
             // panelAgendar
             // 
             panelAgendar.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             panelAgendar.BackColor = Color.White;
+            panelAgendar.Controls.Add(txtNombre);
             panelAgendar.Controls.Add(lblAgendarTitulo);
             panelAgendar.Controls.Add(lblDia);
             panelAgendar.Controls.Add(dtpDia);
             panelAgendar.Controls.Add(lblHora);
             panelAgendar.Controls.Add(cmbHora);
             panelAgendar.Controls.Add(lblDoctor);
-            panelAgendar.Controls.Add(cmbDoctor);
             panelAgendar.Controls.Add(lblNombre);
-            panelAgendar.Controls.Add(txtNombre);
+            panelAgendar.Controls.Add(txtApellido);
             panelAgendar.Controls.Add(lblEmail);
             panelAgendar.Controls.Add(txtEmail);
-            panelAgendar.Controls.Add(lblTelefono);
-            panelAgendar.Controls.Add(txtTelefono);
             panelAgendar.Controls.Add(btnAgendar);
             panelAgendar.Location = new Point(25, 112);
             panelAgendar.Margin = new Padding(3, 4, 3, 4);
             panelAgendar.Name = "panelAgendar";
             panelAgendar.Size = new Size(450, 812);
             panelAgendar.TabIndex = 1;
+            // 
+            // txtNombre
+            // 
+            txtNombre.BackColor = Color.WhiteSmoke;
+            txtNombre.BorderStyle = BorderStyle.None;
+            txtNombre.Font = new Font("Segoe UI", 10F);
+            txtNombre.Location = new Point(25, 289);
+            txtNombre.Margin = new Padding(3, 4, 3, 4);
+            txtNombre.Multiline = true;
+            txtNombre.Name = "txtNombre";
+            txtNombre.PlaceholderText = "Ingrese Nombre";
+            txtNombre.Size = new Size(390, 38);
+            txtNombre.TabIndex = 14;
             // 
             // lblAgendarTitulo
             // 
@@ -179,22 +189,9 @@
             lblDoctor.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblDoctor.Location = new Point(25, 262);
             lblDoctor.Name = "lblDoctor";
-            lblDoctor.Size = new Size(65, 23);
+            lblDoctor.Size = new Size(76, 23);
             lblDoctor.TabIndex = 5;
-            lblDoctor.Text = "Doctor";
-            // 
-            // cmbDoctor
-            // 
-            cmbDoctor.BackColor = Color.WhiteSmoke;
-            cmbDoctor.FlatStyle = FlatStyle.Flat;
-            cmbDoctor.Font = new Font("Segoe UI", 10F);
-            cmbDoctor.FormattingEnabled = true;
-            cmbDoctor.Location = new Point(29, 295);
-            cmbDoctor.Margin = new Padding(3, 4, 3, 4);
-            cmbDoctor.Name = "cmbDoctor";
-            cmbDoctor.Size = new Size(390, 31);
-            cmbDoctor.TabIndex = 6;
-            cmbDoctor.Text = "Seleccione un doctor";
+            lblDoctor.Text = "Nombre";
             // 
             // lblNombre
             // 
@@ -202,22 +199,22 @@
             lblNombre.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             lblNombre.Location = new Point(25, 350);
             lblNombre.Name = "lblNombre";
-            lblNombre.Size = new Size(163, 23);
+            lblNombre.Size = new Size(83, 23);
             lblNombre.TabIndex = 7;
-            lblNombre.Text = "Nombre y Apellido";
+            lblNombre.Text = " Apellido";
             // 
-            // txtNombre
+            // txtApellido
             // 
-            txtNombre.BackColor = Color.WhiteSmoke;
-            txtNombre.BorderStyle = BorderStyle.None;
-            txtNombre.Font = new Font("Segoe UI", 10F);
-            txtNombre.Location = new Point(29, 382);
-            txtNombre.Margin = new Padding(3, 4, 3, 4);
-            txtNombre.Multiline = true;
-            txtNombre.Name = "txtNombre";
-            txtNombre.PlaceholderText = "Ingrese nombre completo";
-            txtNombre.Size = new Size(390, 38);
-            txtNombre.TabIndex = 8;
+            txtApellido.BackColor = Color.WhiteSmoke;
+            txtApellido.BorderStyle = BorderStyle.None;
+            txtApellido.Font = new Font("Segoe UI", 10F);
+            txtApellido.Location = new Point(29, 382);
+            txtApellido.Margin = new Padding(3, 4, 3, 4);
+            txtApellido.Multiline = true;
+            txtApellido.Name = "txtApellido";
+            txtApellido.PlaceholderText = "Ingrese Apellido";
+            txtApellido.Size = new Size(390, 38);
+            txtApellido.TabIndex = 8;
             // 
             // lblEmail
             // 
@@ -242,29 +239,6 @@
             txtEmail.Size = new Size(390, 38);
             txtEmail.TabIndex = 10;
             // 
-            // lblTelefono
-            // 
-            lblTelefono.AutoSize = true;
-            lblTelefono.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblTelefono.Location = new Point(25, 525);
-            lblTelefono.Name = "lblTelefono";
-            lblTelefono.Size = new Size(78, 23);
-            lblTelefono.TabIndex = 11;
-            lblTelefono.Text = "Teléfono";
-            // 
-            // txtTelefono
-            // 
-            txtTelefono.BackColor = Color.WhiteSmoke;
-            txtTelefono.BorderStyle = BorderStyle.None;
-            txtTelefono.Font = new Font("Segoe UI", 10F);
-            txtTelefono.Location = new Point(29, 558);
-            txtTelefono.Margin = new Padding(3, 4, 3, 4);
-            txtTelefono.Multiline = true;
-            txtTelefono.Name = "txtTelefono";
-            txtTelefono.PlaceholderText = "809-555-0100";
-            txtTelefono.Size = new Size(390, 38);
-            txtTelefono.TabIndex = 12;
-            // 
             // btnAgendar
             // 
             btnAgendar.Anchor = AnchorStyles.Bottom;
@@ -280,6 +254,7 @@
             btnAgendar.TabIndex = 13;
             btnAgendar.Text = "Agendar cita";
             btnAgendar.UseVisualStyleBackColor = false;
+            btnAgendar.Click += btnAgendar_Click;
             // 
             // AgendarNuevaCitas
             // 
@@ -296,6 +271,7 @@
             MinimumSize = new Size(700, 988);
             Name = "AgendarNuevaCitas";
             Text = "Agendar Nueva Cita";
+            Load += AgendarNuevaCitas_Load;
             ((System.ComponentModel.ISupportInitialize)picLogo).EndInit();
             panelAgendar.ResumeLayout(false);
             panelAgendar.PerformLayout();
@@ -317,13 +293,11 @@
         private System.Windows.Forms.Label lblHora;
         private System.Windows.Forms.ComboBox cmbHora;
         private System.Windows.Forms.Label lblDoctor;
-        private System.Windows.Forms.ComboBox cmbDoctor;
         private System.Windows.Forms.Label lblNombre;
-        private System.Windows.Forms.TextBox txtNombre;
+        private System.Windows.Forms.TextBox txtApellido;
         private System.Windows.Forms.Label lblEmail;
         private System.Windows.Forms.TextBox txtEmail;
-        private System.Windows.Forms.Label lblTelefono;
-        private System.Windows.Forms.TextBox txtTelefono;
         private System.Windows.Forms.Button btnAgendar;
+        private TextBox txtNombre;
     }
 }

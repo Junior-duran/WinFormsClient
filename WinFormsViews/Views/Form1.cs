@@ -39,14 +39,13 @@ namespace WinFormsViews
             // (Ancho de la ventana - Ancho del control) / 2
             panelLogin.Left = (this.ClientSize.Width - panelLogin.Width) / 2;
             pictureBoxLogo.Left = (this.ClientSize.Width - pictureBoxLogo.Width) / 2;
-            lblFooter.Left = (this.ClientSize.Width - lblFooter.Width) / 2;
-            panelDemo.Left = (this.ClientSize.Width - panelDemo.Width) / 2;
+
 
             // --- 2. Centrado Vertical ---
             int paddingVertical = 20; // Espacio entre controles
 
             // Calcular la altura total de todo el contenido
-            int alturaTotal = pictureBoxLogo.Height + panelLogin.Height + lblFooter.Height + panelDemo.Height + (paddingVertical * 3);
+            int alturaTotal = pictureBoxLogo.Height + panelLogin.Height + (paddingVertical * 3);
 
             // Calcular la posición Y inicial (el margen superior)
             int posY_Inicial = (this.ClientSize.Height - alturaTotal) / 2;
@@ -57,8 +56,7 @@ namespace WinFormsViews
             // Aplicar las posiciones 'Top' (Y)
             pictureBoxLogo.Top = posY_Inicial;
             panelLogin.Top = pictureBoxLogo.Bottom + paddingVertical;
-            lblFooter.Top = panelLogin.Bottom + paddingVertical;
-            panelDemo.Top = lblFooter.Bottom + paddingVertical;
+
         }
 
         private void pictureBoxLogo_Click(object sender, EventArgs e)
@@ -69,6 +67,42 @@ namespace WinFormsViews
         private void lblFooter_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnLogin_Click(object sender, EventArgs e)
+        {
+            string usuario = txtUser.Text.Trim().ToLower();
+            string contrasena = txtPass.Text.Trim();
+
+            if (string.IsNullOrEmpty(usuario) || string.IsNullOrEmpty(contrasena))
+            {
+                MessageBox.Show("Por favor, complete todos los campos.", "Advertencia",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            // Validaciones
+            if (usuario == "doctor" && contrasena == "12345")
+            {
+                MessageBox.Show("Bienvenido Doctor", "Acceso correcto", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                PanelDeDoctol formDoctor = new ();
+                formDoctor.Show();
+                this.Hide();
+            }
+            else if (usuario == "recepcion" && contrasena == "12345")
+            {
+                MessageBox.Show("Bienvenido Recepcionista", "Acceso correcto", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                AgendarNuevaCitas formRecepcion = new ();
+                formRecepcion.Show();
+                this.Hide();
+            }
+            else
+            {
+                MessageBox.Show("Usuario o contraseña incorrectos.", "Error",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         /* * Aquí puedes agregar los eventos de tus botones, por ejemplo:

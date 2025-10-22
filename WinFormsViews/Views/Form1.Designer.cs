@@ -36,12 +36,8 @@
             lblPassLabel = new Label();
             txtPass = new TextBox();
             btnLogin = new Button();
-            lblFooter = new Label();
-            panelDemo = new Panel();
-            lblDemo = new Label();
             pictureBoxLogo = new PictureBox();
             panelLogin.SuspendLayout();
-            panelDemo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBoxLogo).BeginInit();
             SuspendLayout();
             // 
@@ -131,41 +127,7 @@
             btnLogin.TabIndex = 5;
             btnLogin.Text = "Iniciar sesión";
             btnLogin.UseVisualStyleBackColor = false;
-            // 
-            // lblFooter
-            // 
-            lblFooter.AutoSize = true;
-            lblFooter.BackColor = Color.Transparent;
-            lblFooter.Font = new Font("Segoe UI", 9F);
-            lblFooter.ForeColor = Color.Gray;
-            lblFooter.Location = new Point(424, 649);
-            lblFooter.Name = "lblFooter";
-            lblFooter.Size = new Size(185, 20);
-            lblFooter.TabIndex = 3;
-            lblFooter.Text = "Centro Médico Punta Cana";
-            lblFooter.Click += lblFooter_Click;
-            // 
-            // panelDemo
-            // 
-            panelDemo.BackColor = Color.AliceBlue;
-            panelDemo.BorderStyle = BorderStyle.FixedSingle;
-            panelDemo.Controls.Add(lblDemo);
-            panelDemo.Location = new Point(312, 688);
-            panelDemo.Margin = new Padding(3, 4, 3, 4);
-            panelDemo.Name = "panelDemo";
-            panelDemo.Size = new Size(400, 74);
-            panelDemo.TabIndex = 2;
-            // 
-            // lblDemo
-            // 
-            lblDemo.Dock = DockStyle.Fill;
-            lblDemo.ForeColor = Color.SteelBlue;
-            lblDemo.Location = new Point(0, 0);
-            lblDemo.Name = "lblDemo";
-            lblDemo.Size = new Size(398, 72);
-            lblDemo.TabIndex = 0;
-            lblDemo.Text = "Demo: Usuario \"doctor\" para panel médico, \"recepcionista\" para panel de citas";
-            lblDemo.TextAlign = ContentAlignment.MiddleCenter;
+            btnLogin.Click += btnLogin_Click;
             // 
             // pictureBoxLogo
             // 
@@ -186,8 +148,6 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.AliceBlue;
             ClientSize = new Size(1024, 960);
-            Controls.Add(panelDemo);
-            Controls.Add(lblFooter);
             Controls.Add(panelLogin);
             Controls.Add(pictureBoxLogo);
             Margin = new Padding(3, 4, 3, 4);
@@ -198,22 +158,17 @@
             Resize += Form1_Resize;
             panelLogin.ResumeLayout(false);
             panelLogin.PerformLayout();
-            panelDemo.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBoxLogo).EndInit();
             ResumeLayout(false);
-            PerformLayout();
 
         }
 
         #endregion
         private System.Windows.Forms.Panel panelLogin;
-        private System.Windows.Forms.Label lblFooter;
-        private System.Windows.Forms.Panel panelDemo;
         private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.TextBox txtUser;
         private System.Windows.Forms.TextBox txtPass;
         private System.Windows.Forms.Button btnLogin;
-        private System.Windows.Forms.Label lblDemo;
         private System.Windows.Forms.Label lblUserLabel;
         private System.Windows.Forms.Label lblPassLabel;
         private PictureBox pictureBoxLogo;
